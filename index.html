@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6757d9">
+  <title>ریاضی‌باز | بازی ریاضی کودکان</title>
+  <style>
+    :root {
+      --purple:#6757d9; --purple-dark:#5142bd; --ink:#28264a;
+      --muted:#77758e; --bg:#f4f3ff; --card:#fff; --green:#19a875;
+      --red:#e45d72; --yellow:#ffcf5a; --line:#e9e7f6;
+      --shadow:0 12px 35px rgba(55,43,130,.10);
+    }
+    * { box-sizing:border-box }
+    body {
+      margin:0; min-height:100vh; color:var(--ink);
+      font-family:Tahoma, "Vazirmatn", Arial, sans-serif;
+      background:radial-gradient(circle at 12% 8%,#e6e2ff 0,transparent 28%),
+                 radial-gradient(circle at 90% 85%,#fff0cf 0,transparent 25%),var(--bg);
+    }
+    button { font:inherit; cursor:pointer }
+    .wrap { width:min(940px,calc(100% - 28px)); margin:0 auto; padding:24px 0 42px }
+    header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:22px }
+    .brand { display:flex; align-items:center; gap:12px }
+    .logo { display:grid; place-items:center; width:54px;height:54px;border-radius:17px;background:var(--purple);color:white;font-size:30px;box-shadow:0 8px 18px #6757d944 }
+    h1 { margin:0;font-size:clamp(22px,4vw,30px) }
+    .subtitle { margin:5px 0 0;color:var(--muted);font-size:13px }
+    .top-stats { display:flex; gap:8px; flex-wrap:wrap }
+    .pill { background:white;border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-size:13px;box-shadow:0 3px 12px #3322770b }
+    .pill strong { color:var(--purple) }
+    .layout { display:grid;grid-template-columns:1fr 270px;gap:18px;align-items:start }
+    .card { background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:var(--shadow) }
+    .game-head { display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px }
+    .tag { color:var(--purple);background:#f0eeff;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:bold }
+    .progress { height:10px;background:#eeedf6;border-radius:99px;overflow:hidden;margin:12px 0 24px }
+    .progress > div { height:100%;width:0;background:linear-gradient(90deg,#8c7cf2,#5b4acb);border-radius:99px;transition:width .25s }
+    .question-label { text-align:center;color:var(--muted);font-size:14px;margin:12px 0 }
+    .question { text-align:center;font-size:clamp(30px,7vw,48px);font-weight:bold;letter-spacing:1px;margin:14px 0 28px;direction:ltr }
+    .answers { display:grid;grid-template-columns:1fr 1fr;gap:12px }
+    .answer { min-height:68px;border:2px solid var(--line);background:#fff;border-radius:17px;font-size:25px;font-weight:bold;color:var(--ink);transition:.15s }
+    .answer:hover:not(:disabled) { border-color:var(--purple);background:#f8f7ff;transform:translateY(-2px) }
+    .answer:focus-visible,button:focus-visible { outline:3px solid #ffcf5a;outline-offset:3px }
+    .answer.correct { border-color:var(--green);background:#e8faf3;color:#08794f }
+    .answer.wrong { border-color:var(--red);background:#fff0f2;color:#b8324a }
+    .answer:disabled { cursor:default }
+    .feedback { min-height:50px;text-align:center;padding:13px 8px 0;font-weight:bold }
+    .feedback.good { color:var(--green) }.feedback.bad { color:var(--red) }
+    .actions { display:flex;justify-content:center;gap:10px;margin-top:8px;flex-wrap:wrap }
+    .primary,.secondary { border:0;border-radius:14px;padding:13px 22px;font-weight:bold }
+    .primary { color:white;background:var(--purple);box-shadow:0 7px 16px #6757d944 }
+    .primary:hover { background:var(--purple-dark) }
+    .secondary { color:var(--purple);background:#f0eeff }
+    .side { display:grid;gap:14px }
+    .side h2 { margin:0 0 12px;font-size:17px }
+    .grade-buttons { display:grid;gap:8px }
+    .grade-btn { border:1px solid var(--line);background:white;padding:11px;border-radius:12px;text-align:right;color:var(--ink) }
+    .grade-btn.active { border-color:var(--purple);background:#f2f0ff;color:var(--purple);font-weight:bold }
+    .statline { display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px }
+    .statline:last-child { border:0 }
+    .tip { color:var(--muted);font-size:13px;line-height:1.9;margin:0 }
+    .hidden { display:none!important }
+    .result { text-align:center;padding:12px 0 }
+    .result .emoji { font-size:62px }
+    .result h2 { font-size:27px;margin:8px 0 }
+    .result p { color:var(--muted);line-height:1.9 }
+    footer { text-align:center;color:var(--muted);font-size:12px;margin-top:22px }
+    @media(max-width:720px) { .layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.side .wide{grid-column:1/-1} }
+    @media(max-width:460px) { header{align-items:flex-start;flex-direction:column}.side{grid-template-columns:1fr}.answers{gap:9px}.answer{min-height:60px} }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">➗</div>
+        <div><h1>ریاضی‌باز</h1><p class="subtitle">با بازی کردن، ریاضی رو قوی کن!</p></div>
+      </div>
+      <div class="top-stats">
+        <div class="pill">⭐ امتیاز: <strong id="scoreTop">۰</strong></div>
+        <div class="pill">🔥 رکورد: <strong id="bestTop">۰</strong></div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="card" aria-live="polite">
+        <div id="gamePanel">
+          <div class="game-head">
+            <span class="tag" id="gradeTag">پایه اول</span>
+            <span class="pill">سؤال <strong id="qNumber">۱</strong> از ۱۰</span>
+          </div>
+          <div class="progress"><div id="progressBar"></div></div>
+          <p class="question-label">جواب درست رو انتخاب کن 👇</p>
+          <div class="question" id="question">۲ + ۳ = ؟</div>
+          <div class="answers" id="answers">
+            <button class="answer">۴</button><button class="answer">۵</button>
+            <button class="answer">۶</button><button class="answer">۷</button>
+          </div>
+          <div class="feedback" id="feedback" role="status">تو می‌تونی! 🌟</div>
+          <div class="actions">
+            <button class="primary hidden" id="nextBtn">سؤال بعدی ←</button>
+            <button class="secondary" id="restartBtn">شروع دوباره</button>
+          </div>
+        </div>
+        <div class="result hidden" id="resultPanel">
+          <div class="emoji" id="resultEmoji">🏆</div>
+          <h2>آفرین! بازی تموم شد</h2>
+          <p id="resultText"></p>
+          <button class="primary" id="playAgainBtn">دوباره بازی کن</button>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="card">
+          <h2>🎒 انتخاب پایه</h2>
+          <div class="grade-buttons">
+            <button class="grade-btn active" data-grade="1">پایه اول</button>
+            <button class="grade-btn" data-grade="2">پایه دوم</button>
+            <button class="grade-btn" data-grade="3">پایه سوم</button>
+          </div>
+        </section>
+        <section class="card">
+          <h2>📊 وضعیت تو</h2>
+          <div class="statline"><span>پاسخ درست</span><strong id="correctCount">۰</strong></div>
+          <div class="statline"><span>پاسخ نادرست</span><strong id="wrongCount">۰</strong></div>
+          <div class="statline"><span>درصد موفقیت</span><strong id="accuracy">۰٪</strong></div>
+        </section>
+        <section class="card wide">
+          <h2>💡 راهنمای بازی</h2>
+          <p class="tip">هر دور ۱۰ سؤال داره. برای هر جواب درست ۱۰ ستاره می‌گیری. پایه رو انتخاب کن و با تمرین، رکوردت رو بهتر کن!</p>
+        </section>
+      </aside>
+    </div>
+    <footer>ساخته‌شده برای یادگیری شیرین ریاضی • ریاضی‌باز ©</footer>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      const fa = (n) => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+      const state = { grade: 1, index: 0, score: 0, correct: 0, wrong: 0, questions: [], answered: false };
+      let best = Number(localStorage.getItem("riyazibaz-best") || 0);
+
+      function random(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+      function makeQuestion(grade) {
+        let a, b, answer, op;
+        const operations = grade === 1 ? ["+"] : grade === 2 ? ["+", "-", "×"] : ["+", "-", "×", "÷"];
+        op = operations[random(0, operations.length - 1)];
+        if (op === "+") {
+          const max = grade === 1 ? 10 : grade === 2 ? 50 : 100;
+          a = random(0, max); b = random(0, max); answer = a + b;
+        } else if (op === "-") {
+          const max = grade === 1 ? 10 : grade === 2 ? 50 : 100;
+          a = random(0, max); b = random(0, a); answer = a - b;
+        } else if (op === "×") {
+          const max = grade === 2 ? 5 : 10;
+          a = random(1, max); b = random(1, 10); answer = a * b;
+        } else {
+          b = random(1, 10); answer = random(1, 10); a = b * answer;
+        }
+        const choices = new Set([answer]);
+        while (choices.size < 4) {
+          const spread = Math.max(4, Math.ceil(Math.abs(answer) * 0.35));
+          choices.add(Math.max(0, answer + random(-spread, spread)));
+        }
+        return { text: `${fa(a)} ${op} ${fa(b)} = ؟`, answer, choices: [...choices].sort(() => Math.random() - .5) };
+      }
+      function newRound() {
+        state.index = 0; state.score = 0; state.correct = 0; state.wrong = 0; state.answered = false;
+        state.questions = Array.from({length:10}, () => makeQuestion(state.grade));
+        $("gamePanel").classList.remove("hidden"); $("resultPanel").classList.add("hidden");
+        render();
+      }
+      function render() {
+        const q = state.questions[state.index];
+        $("gradeTag").textContent = `پایه ${["اول","دوم","سوم"][state.grade-1]}`;
+        $("qNumber").textContent = fa(state.index + 1);
+        $("progressBar").style.width = `${state.index * 10}%`;
+        $("question").textContent = q.text;
+        $("feedback").textContent = "تو می‌تونی! 🌟";
+        $("feedback").className = "feedback";
+        $("nextBtn").classList.add("hidden");
+        $("answers").innerHTML = "";
+        q.choices.forEach(value => {
+          const button = document.createElement("button");
+          button.className = "answer"; button.textContent = fa(value);
+          button.addEventListener("click", () => choose(value, button));
+          $("answers").appendChild(button);
+        });
+        state.answered = false; updateStats();
+      }
+      function choose(value, clicked) {
+        if (state.answered) return;
+        state.answered = true;
+        const q = state.questions[state.index];
+        [...$("answers").children].forEach(button => {
+          button.disabled = true;
+          if (button.textContent === fa(q.answer)) button.classList.add("correct");
+        });
+        if (value === q.answer) {
+          state.score += 10; state.correct++;
+          $("feedback").textContent = "آفرین! جواب درست بود! ⭐";
+          $("feedback").className = "feedback good";
+        } else {
+          state.wrong++; clicked.classList.add("wrong");
+          $("feedback").textContent = `اشکالی نداره! جواب درست ${fa(q.answer)} بود. دوباره تلاش کن 💪`;
+          $("feedback").className = "feedback bad";
+        }
+        if (state.score > best) {
+          best = state.score; localStorage.setItem("riyazibaz-best", String(best));
+        }
+        updateStats(); $("progressBar").style.width = `${(state.index + 1) * 10}%`;
+        $("nextBtn").textContent = state.index === 9 ? "دیدن نتیجه 🏆" : "سؤال بعدی ←";
+        $("nextBtn").classList.remove("hidden");
+      }
+      function updateStats() {
+        $("scoreTop").textContent = fa(state.score);
+        $("bestTop").textContent = fa(best);
+        $("correctCount").textContent = fa(state.correct);
+        $("wrongCount").textContent = fa(state.wrong);
+        const total = state.correct + state.wrong;
+        $("accuracy").textContent = fa(total ? Math.round(state.correct / total * 100) : 0) + "٪";
+      }
+      function finish() {
+        $("gamePanel").classList.add("hidden"); $("resultPanel").classList.remove("hidden");
+        const percent = state.correct * 10;
+        $("resultEmoji").textContent = percent >= 80 ? "🏆" : percent >= 50 ? "🌟" : "💪";
+        $("resultText").textContent = `تو ${fa(state.correct)} پاسخ درست از ۱۰ سؤال دادی و ${fa(state.score)} ستاره گرفتی. ${percent >= 80 ? "فوق‌العاده بودی!" : "با تمرین بیشتر، بهتر هم می‌شی!"}`;
+      }
+      $("nextBtn").addEventListener("click", () => {
+        if (state.index === 9) finish();
+        else { state.index++; render(); }
+      });
+      $("restartBtn").addEventListener("click", newRound);
+      $("playAgainBtn").addEventListener("click", newRound);
+      document.querySelectorAll("[data-grade]").forEach(button => button.addEventListener("click", () => {
+        state.grade = Number(button.dataset.grade);
+        document.querySelectorAll("[data-grade]").forEach(b => b.classList.toggle("active", b === button));
+        newRound();
+      }));
+      updateStats(); newRound();
+    })();
+  </script>
+</body>
+</html>
